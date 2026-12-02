@@ -143,6 +143,8 @@ Ergänzung vom 18.11.2026. `backlog-check` hilft auch beim Beheben und Neuanlege
 
 **Schwelle für den Rückgabewert** (`--fail-on error|warning|info|none`, Standard `error`).
 
+**Farben im Terminal** (`--color auto|always|never`, Standard `auto`, ergänzt am 27.11.2026): Schweregrade farbig, nur im Textformat; `auto` färbt nur, wenn die Ausgabe ein Terminal ist, ohne `--output` und ohne Umgebungsvariable `NO_COLOR`.
+
 **GitHub Action** (`action.yml`, zusammengesetzte Action) und **pre-commit-Hook** (`.pre-commit-hooks.yaml`) zum Einbinden in andere Repositories.
 
 ## Kommandozeile
@@ -160,6 +162,7 @@ backlog-check backlog.csv --suggest              # Befunde mit Verbesserungsvors
 backlog-check --template story --lang en         # neue Story mit Platzhaltern als JSON
 backlog-check backlog.csv --fail-on warning      # schon Warnungen ergeben Rückgabewert 1
 backlog-check backlog.csv --fix --output neu.json # Backlog mit angewendeten Korrekturen
+backlog-check backlog.csv --color never          # ohne Farben (Standard `auto`: farbig nur im Terminal)
 ```
 
 Rückgabewert: 0 ohne Befund der Schwere `error` (mit `--fail-on`: der gewählten Schwere oder höher), 1 mit, 2 bei ungültiger Eingabe. Damit lässt sich die Prüfung in eine CI einbauen.

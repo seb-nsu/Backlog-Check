@@ -1,6 +1,6 @@
 # Claude Code – Projektregeln: backlog-check
 
-`backlog-check` prüft einen Backlog gegen feste Regeln und liefert Befunde. Verbindlich ist `docs/KONZEPT.md`: Ein- und Ausgabeformat, die Regeln BC-01 bis BC-12, Konfiguration, Akzeptanzkriterien und Reihenfolge. Regeln werden mit ihrer ID zitiert.
+`backlog-check` prüft einen Backlog gegen feste Regeln und liefert Befunde. Verbindlich ist `docs/KONZEPT.md`: Ein- und Ausgabeformat, die Regeln BC-01 bis BC-18 (BC-13 bis BC-18 kamen nach der ersten Version dazu), Konfiguration, Akzeptanzkriterien und Reihenfolge. Regeln werden mit ihrer ID zitiert.
 
 Sprache: Dokumente auf Deutsch; Code, Bezeichner, Kommentare und Commit-Nachrichten auf Englisch.
 

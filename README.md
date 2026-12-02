@@ -282,6 +282,7 @@ backlog-check backlog.csv --lang en --suggest       # add an improvement suggest
 backlog-check --template story --lang en            # new story with placeholders as JSON (also bug, epic)
 backlog-check backlog.csv --fail-on warning         # warnings also give exit code 1
 backlog-check backlog.csv --fix --output fixed.json # backlog with the mechanical fixes applied
+backlog-check backlog.csv --color never            # no colours (default: coloured only in a terminal)
 ```
 
 `--suggest` adds a concrete suggestion to every finding in every format, built from the item itself (e.g. BC-04 turns "Export and print report" into "Export report" and "print report"). Without it the output is unchanged. In Python: `suggest(items, findings, config)` returns one `Suggestion` (`message_key`, `params`) per finding; `template(kind, language)` returns a new item.
