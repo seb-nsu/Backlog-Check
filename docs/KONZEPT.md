@@ -102,7 +102,7 @@ Zu den Regeln im Einzelnen:
 - BC-08 meldet je Paar einen Befund am abhängigen Eintrag.
 - Erledigte Einträge werden nicht geprüft, zählen aber als Ziel von Abhängigkeiten.
 - BC-19 prüft nur Stories mit mindestens einem Kriterium; ohne Kriterium meldet schon BC-01. Bugs sind selbst der Fehlerfall und bleiben ausgenommen.
-- BC-20 und BC-16 grenzen sich so ab: BC-16 meldet eine Lücke, die beim Schreiben offen blieb („TBD“, „???“, „<Rolle>“), BC-20 eine inhaltliche Frage, die vor der Umsetzung beantwortet werden muss. Eine Stelle, die ein Muster von BC-16 trifft (z. B. „???“ am Ende), meldet BC-20 nicht noch einmal. „TBD“ gehört zu BC-16, „tbc“ zu BC-20.
+- BC-20 und BC-16 grenzen sich so ab: BC-16 meldet eine Lücke, die beim Schreiben offen blieb („TBD“, „???“, „<Rolle>“), BC-20 eine inhaltliche Frage, die vor der Umsetzung beantwortet werden muss. Eine Stelle, die mit einem Treffer von BC-16 endet (z. B. „???“ am Ende), meldet BC-20 nicht noch einmal. „TBD“ gehört zu BC-16, „tbc“ zu BC-20.
 
 ## Konfiguration
 
