@@ -1,0 +1,258 @@
+{
+  "rule": "BC-20",
+  "cases": [
+    {
+      "name": "de-trigger",
+      "language": "de",
+      "items": [
+        {
+          "id": "DE-1",
+          "kind": "story",
+          "title": "Vormerkung verlängern?",
+          "description": "Als Leser möchte ich eine Vormerkung verlängern, damit ich mehr Zeit habe. Wie oft ist das erlaubt?",
+          "acceptance_criteria": [
+            "Die Gebühr für die Verlängerung noch klären.",
+            "Die Frist beträgt 14 Tage (tbc)."
+          ]
+        },
+        {
+          "id": "DE-2",
+          "kind": "bug",
+          "title": "Summe der Gebühren falsch",
+          "description": "Schritte: 1. Konto öffnen\n2. Gebühren ansehen\nTatsächlich: Summe falsch. Mit der Fachabteilung abklären",
+          "acceptance_criteria": [
+            "Die Summe stimmt. Format TBD, Termin?"
+          ]
+        },
+        {
+          "id": "DE-3",
+          "kind": "epic",
+          "title": "Mahnungen",
+          "description": "Ziel: Mahnungen per E-Mail statt Brief. Ab welchem Betrag?  "
+        }
+      ],
+      "expected": [
+        {
+          "rule": "BC-20",
+          "severity": "warning",
+          "item": "DE-1",
+          "related": [],
+          "field": "description",
+          "span": [
+            75,
+            99
+          ],
+          "message_key": "bc20.open_question",
+          "params": {
+            "text": "Wie oft ist das erlaubt?"
+          }
+        },
+        {
+          "rule": "BC-20",
+          "severity": "warning",
+          "item": "DE-1",
+          "related": [],
+          "field": "acceptance_criteria[0]",
+          "span": [
+            37,
+            43
+          ],
+          "message_key": "bc20.open_question",
+          "params": {
+            "text": "klären"
+          }
+        },
+        {
+          "rule": "BC-20",
+          "severity": "warning",
+          "item": "DE-1",
+          "related": [],
+          "field": "acceptance_criteria[1]",
+          "span": [
+            27,
+            30
+          ],
+          "message_key": "bc20.open_question",
+          "params": {
+            "text": "tbc"
+          }
+        },
+        {
+          "rule": "BC-20",
+          "severity": "warning",
+          "item": "DE-2",
+          "related": [],
+          "field": "description",
+          "span": [
+            95,
+            103
+          ],
+          "message_key": "bc20.open_question",
+          "params": {
+            "text": "abklären"
+          }
+        },
+        {
+          "rule": "BC-20",
+          "severity": "warning",
+          "item": "DE-2",
+          "related": [],
+          "field": "acceptance_criteria[0]",
+          "span": [
+            18,
+            37
+          ],
+          "message_key": "bc20.open_question",
+          "params": {
+            "text": "Format TBD, Termin?"
+          }
+        },
+        {
+          "rule": "BC-20",
+          "severity": "warning",
+          "item": "DE-3",
+          "related": [],
+          "field": "description",
+          "span": [
+            40,
+            58
+          ],
+          "message_key": "bc20.open_question",
+          "params": {
+            "text": "Ab welchem Betrag?"
+          }
+        }
+      ]
+    },
+    {
+      "name": "de-near-miss",
+      "language": "de",
+      "items": [
+        {
+          "id": "DE-1",
+          "kind": "story",
+          "title": "Warum ist das Medium weg?",
+          "description": "Als Leser möchte ich sehen, wann ein Medium frei wird, damit ich planen kann. Die Regeln sind geklärt.",
+          "acceptance_criteria": [
+            "Die Frage „Wirklich löschen?“ erscheint vor dem Löschen.",
+            "Der Hilfetext soll die Gebühren erklären.",
+            "Die Klärung mit dem Team ist erfolgt.",
+            "Fehlertext ???",
+            "Status: TBD"
+          ]
+        },
+        {
+          "id": "DE-2",
+          "kind": "story",
+          "title": "Gebühr anzeigen",
+          "status": "done",
+          "description": "Als Leser möchte ich die Gebühr sehen, damit ich zahlen kann. Höhe klären?"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "en-trigger",
+      "language": "en",
+      "items": [
+        {
+          "id": "EN-1",
+          "kind": "story",
+          "title": "Renew loan",
+          "description": "As a reader I want to renew a loan so that I keep the book longer. How often is this allowed?",
+          "acceptance_criteria": [
+            "The fee is TBC.",
+            "Grace period to be clarified with the library team."
+          ]
+        },
+        {
+          "id": "EN-2",
+          "kind": "epic",
+          "title": "Reminders",
+          "description": "Goal: reminders by e-mail instead of letters. From which amount?"
+        }
+      ],
+      "expected": [
+        {
+          "rule": "BC-20",
+          "severity": "warning",
+          "item": "EN-1",
+          "related": [],
+          "field": "description",
+          "span": [
+            67,
+            93
+          ],
+          "message_key": "bc20.open_question",
+          "params": {
+            "text": "How often is this allowed?"
+          }
+        },
+        {
+          "rule": "BC-20",
+          "severity": "warning",
+          "item": "EN-1",
+          "related": [],
+          "field": "acceptance_criteria[0]",
+          "span": [
+            11,
+            14
+          ],
+          "message_key": "bc20.open_question",
+          "params": {
+            "text": "TBC"
+          }
+        },
+        {
+          "rule": "BC-20",
+          "severity": "warning",
+          "item": "EN-1",
+          "related": [],
+          "field": "acceptance_criteria[1]",
+          "span": [
+            13,
+            28
+          ],
+          "message_key": "bc20.open_question",
+          "params": {
+            "text": "to be clarified"
+          }
+        },
+        {
+          "rule": "BC-20",
+          "severity": "warning",
+          "item": "EN-2",
+          "related": [],
+          "field": "description",
+          "span": [
+            46,
+            64
+          ],
+          "message_key": "bc20.open_question",
+          "params": {
+            "text": "From which amount?"
+          }
+        }
+      ]
+    },
+    {
+      "name": "en-near-miss",
+      "language": "en",
+      "items": [
+        {
+          "id": "EN-1",
+          "kind": "story",
+          "title": "Why did the loan disappear?",
+          "description": "As a reader I want to see when an item becomes available so that I can plan. The rules are clarified.",
+          "acceptance_criteria": [
+            "The dialog \"Really delete?\" appears before deleting.",
+            "The help text should clarify the fees.",
+            "Error text ???",
+            "Status: TBD"
+          ]
+        }
+      ],
+      "expected": []
+    }
+  ]
+}
