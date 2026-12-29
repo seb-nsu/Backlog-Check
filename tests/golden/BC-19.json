@@ -1,0 +1,236 @@
+{
+  "rule": "BC-19",
+  "cases": [
+    {
+      "name": "de-trigger",
+      "language": "de",
+      "items": [
+        {
+          "id": "DE-1",
+          "kind": "story",
+          "title": "Medium vormerken",
+          "description": "Als Leser möchte ich ein Medium vormerken, damit ich es als Nächster bekomme.",
+          "acceptance_criteria": [
+            "Gegeben ein ausgeliehenes Medium, wenn ich es vormerke, dann steht es in meinem Konto.",
+            "Die Bestätigung kommt per E-Mail."
+          ]
+        },
+        {
+          "id": "DE-2",
+          "kind": "story",
+          "title": "Leseliste exportieren",
+          "description": "Als Leser möchte ich meine Leseliste exportieren, damit ich sie teilen kann.",
+          "acceptance_criteria": [
+            "Der Export läuft fehlerfrei durch."
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "rule": "BC-19",
+          "severity": "info",
+          "item": "DE-1",
+          "related": [],
+          "field": "acceptance_criteria",
+          "span": null,
+          "message_key": "bc19.happy_path_only",
+          "params": {
+            "count": 2
+          }
+        },
+        {
+          "rule": "BC-19",
+          "severity": "info",
+          "item": "DE-2",
+          "related": [],
+          "field": "acceptance_criteria",
+          "span": null,
+          "message_key": "bc19.happy_path_only",
+          "params": {
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "de-near-miss",
+      "language": "de",
+      "items": [
+        {
+          "id": "DE-1",
+          "kind": "story",
+          "title": "Medium vormerken",
+          "description": "Als Leser möchte ich ein Medium vormerken, damit ich es als Nächster bekomme.",
+          "acceptance_criteria": [
+            "Gegeben ein ausgeliehenes Medium, wenn ich es vormerke, dann steht es in meinem Konto.",
+            "Bei leerer Suche erscheint ein Hinweis."
+          ]
+        },
+        {
+          "id": "DE-2",
+          "kind": "story",
+          "title": "ISBN prüfen",
+          "description": "Als Mitarbeiterin möchte ich ISBN prüfen, damit der Katalog stimmt.",
+          "acceptance_criteria": [
+            "Eine ungültige ISBN wird abgelehnt."
+          ]
+        },
+        {
+          "id": "DE-3",
+          "kind": "story",
+          "title": "Ausweis verlängern",
+          "description": "Als Leser möchte ich den Ausweis verlängern, damit ich weiter ausleihe.",
+          "acceptance_criteria": [
+            "Pro Konto sind höchstens 3 Verlängerungen möglich."
+          ]
+        },
+        {
+          "id": "DE-4",
+          "kind": "bug",
+          "title": "Konto zeigt alte Gebühr",
+          "description": "Schritte: 1. Gebühr bezahlen 2. Konto öffnen",
+          "acceptance_criteria": [
+            "Nach dem Bezahlen zeigt das Konto 0 €."
+          ]
+        },
+        {
+          "id": "DE-5",
+          "kind": "story",
+          "title": "Medium zurückgeben",
+          "description": "Als Leser möchte ich ein Medium zurückgeben, damit es frei wird."
+        },
+        {
+          "id": "DE-6",
+          "kind": "story",
+          "title": "Medium suchen",
+          "status": "done",
+          "description": "Als Leser möchte ich ein Medium suchen, damit ich es finde.",
+          "acceptance_criteria": [
+            "Die Treffer erscheinen als Liste."
+          ]
+        },
+        {
+          "id": "DE-7",
+          "kind": "epic",
+          "title": "Ausleihe",
+          "description": "Alles rund um das Ausleihen von Medien in der Bibliothek.",
+          "acceptance_criteria": [
+            "Ausleihe am Automaten ist möglich."
+          ]
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "en-trigger",
+      "language": "en",
+      "items": [
+        {
+          "id": "EN-1",
+          "kind": "story",
+          "title": "Open saved search",
+          "description": "As a reader I want to open a saved search so that I find new titles.",
+          "acceptance_criteria": [
+            "Given a saved search, when I open it, then the results are shown.",
+            "The results are sorted by date.",
+            "Each result shows its cover."
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "rule": "BC-19",
+          "severity": "info",
+          "item": "EN-1",
+          "related": [],
+          "field": "acceptance_criteria",
+          "span": null,
+          "message_key": "bc19.happy_path_only",
+          "params": {
+            "count": 3
+          }
+        }
+      ]
+    },
+    {
+      "name": "en-near-miss",
+      "language": "en",
+      "items": [
+        {
+          "id": "EN-1",
+          "kind": "story",
+          "title": "Open saved search",
+          "description": "As a reader I want to open a saved search so that I find new titles.",
+          "acceptance_criteria": [
+            "Given a saved search, when I open it, then the results are shown.",
+            "Given an empty search field, when I press search, then a hint is shown."
+          ]
+        },
+        {
+          "id": "EN-2",
+          "kind": "story",
+          "title": "Sign in",
+          "description": "As a reader I want to sign in so that I see my loans.",
+          "acceptance_criteria": [
+            "Sign-in fails after 3 wrong passwords."
+          ]
+        },
+        {
+          "id": "EN-3",
+          "kind": "story",
+          "title": "Renew loan",
+          "description": "As a reader I want to renew a loan so that I keep the book longer.",
+          "acceptance_criteria": [
+            "A loan can be renewed at most 2 times."
+          ]
+        },
+        {
+          "id": "EN-4",
+          "kind": "bug",
+          "title": "Wrong fee shown",
+          "description": "Steps: 1. Pay the fee 2. Open the account",
+          "acceptance_criteria": [
+            "After paying, the account shows 0 €."
+          ]
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "en-config-trigger",
+      "language": "en",
+      "config": {
+        "edge_case_patterns": {
+          "en": [
+            "\\boops\\b"
+          ]
+        }
+      },
+      "items": [
+        {
+          "id": "EN-1",
+          "kind": "story",
+          "title": "Check ISBN",
+          "description": "As a librarian I want to check an ISBN so that the catalogue is right.",
+          "acceptance_criteria": [
+            "An invalid ISBN is rejected."
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "rule": "BC-19",
+          "severity": "info",
+          "item": "EN-1",
+          "related": [],
+          "field": "acceptance_criteria",
+          "span": null,
+          "message_key": "bc19.happy_path_only",
+          "params": {
+            "count": 1
+          }
+        }
+      ]
+    }
+  ]
+}

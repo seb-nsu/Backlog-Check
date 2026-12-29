@@ -1,5 +1,5 @@
 name: backlog-check
-description: Check a backlog (CSV or JSON) against the rules BC-01 to BC-18 and custom rules.
+description: Check a backlog (CSV or JSON) against the rules BC-01 to BC-20 and custom rules.
 author: seb-nsu
 branding:
   icon: check-square

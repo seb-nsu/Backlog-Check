@@ -714,5 +714,22 @@
     "depends_on": [],
     "parent": "BIB-2",
     "updated": null
+  },
+  {
+    "id": "BIB-75",
+    "kind": "story",
+    "title": "Fernleihe bestellen",
+    "description": "Als Leser möchte ich ein Medium per Fernleihe bestellen, damit ich auch Bestände anderer Bibliotheken nutzen kann. Die Gebühr ist noch zu klären.",
+    "acceptance_criteria": [
+      "Eine Bestellung ohne Ausweisnummer wird abgelehnt.",
+      "Wer bekommt die Benachrichtigung?"
+    ],
+    "estimate": 5,
+    "priority": "could",
+    "rank": null,
+    "status": null,
+    "depends_on": [],
+    "parent": "BIB-1",
+    "updated": null
   }
 ]

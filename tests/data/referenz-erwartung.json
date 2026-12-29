@@ -72,6 +72,18 @@
       }
     },
     {
+      "rule": "BC-19",
+      "severity": "info",
+      "item": "BIB-12",
+      "related": [],
+      "field": "acceptance_criteria",
+      "span": null,
+      "message_key": "bc19.happy_path_only",
+      "params": {
+        "count": 2
+      }
+    },
+    {
       "rule": "BC-05",
       "severity": "info",
       "item": "BIB-13",
@@ -80,6 +92,30 @@
       "span": null,
       "message_key": "bc05.missing_benefit",
       "params": {}
+    },
+    {
+      "rule": "BC-19",
+      "severity": "info",
+      "item": "BIB-13",
+      "related": [],
+      "field": "acceptance_criteria",
+      "span": null,
+      "message_key": "bc19.happy_path_only",
+      "params": {
+        "count": 2
+      }
+    },
+    {
+      "rule": "BC-19",
+      "severity": "info",
+      "item": "BIB-14",
+      "related": [],
+      "field": "acceptance_criteria",
+      "span": null,
+      "message_key": "bc19.happy_path_only",
+      "params": {
+        "count": 1
+      }
     },
     {
       "rule": "BC-01",
@@ -142,6 +178,18 @@
       }
     },
     {
+      "rule": "BC-19",
+      "severity": "info",
+      "item": "BIB-16",
+      "related": [],
+      "field": "acceptance_criteria",
+      "span": null,
+      "message_key": "bc19.happy_path_only",
+      "params": {
+        "count": 2
+      }
+    },
+    {
       "rule": "BC-02",
       "severity": "warning",
       "item": "BIB-20",
@@ -154,6 +202,18 @@
       "message_key": "bc02.unmeasurable",
       "params": {
         "word": "schnell"
+      }
+    },
+    {
+      "rule": "BC-19",
+      "severity": "info",
+      "item": "BIB-20",
+      "related": [],
+      "field": "acceptance_criteria",
+      "span": null,
+      "message_key": "bc19.happy_path_only",
+      "params": {
+        "count": 3
       }
     },
     {
@@ -175,6 +235,18 @@
       }
     },
     {
+      "rule": "BC-19",
+      "severity": "info",
+      "item": "BIB-22",
+      "related": [],
+      "field": "acceptance_criteria",
+      "span": null,
+      "message_key": "bc19.happy_path_only",
+      "params": {
+        "count": 1
+      }
+    },
+    {
       "rule": "BC-02",
       "severity": "warning",
       "item": "BIB-23",
@@ -187,6 +259,18 @@
       "message_key": "bc02.unmeasurable",
       "params": {
         "word": "benutzerfreundlich"
+      }
+    },
+    {
+      "rule": "BC-19",
+      "severity": "info",
+      "item": "BIB-23",
+      "related": [],
+      "field": "acceptance_criteria",
+      "span": null,
+      "message_key": "bc19.happy_path_only",
+      "params": {
+        "count": 2
       }
     },
     {
@@ -227,6 +311,18 @@
       }
     },
     {
+      "rule": "BC-19",
+      "severity": "info",
+      "item": "BIB-24",
+      "related": [],
+      "field": "acceptance_criteria",
+      "span": null,
+      "message_key": "bc19.happy_path_only",
+      "params": {
+        "count": 1
+      }
+    },
+    {
       "rule": "BC-06",
       "severity": "warning",
       "item": "BIB-25",
@@ -237,6 +333,18 @@
       "params": {
         "rank": 13,
         "top": 20
+      }
+    },
+    {
+      "rule": "BC-19",
+      "severity": "info",
+      "item": "BIB-25",
+      "related": [],
+      "field": "acceptance_criteria",
+      "span": null,
+      "message_key": "bc19.happy_path_only",
+      "params": {
+        "count": 2
       }
     },
     {
@@ -298,6 +406,42 @@
       }
     },
     {
+      "rule": "BC-19",
+      "severity": "info",
+      "item": "BIB-26",
+      "related": [],
+      "field": "acceptance_criteria",
+      "span": null,
+      "message_key": "bc19.happy_path_only",
+      "params": {
+        "count": 2
+      }
+    },
+    {
+      "rule": "BC-19",
+      "severity": "info",
+      "item": "BIB-27",
+      "related": [],
+      "field": "acceptance_criteria",
+      "span": null,
+      "message_key": "bc19.happy_path_only",
+      "params": {
+        "count": 1
+      }
+    },
+    {
+      "rule": "BC-19",
+      "severity": "info",
+      "item": "BIB-31",
+      "related": [],
+      "field": "acceptance_criteria",
+      "span": null,
+      "message_key": "bc19.happy_path_only",
+      "params": {
+        "count": 2
+      }
+    },
+    {
       "rule": "BC-06",
       "severity": "warning",
       "item": "BIB-32",
@@ -311,6 +455,18 @@
       }
     },
     {
+      "rule": "BC-19",
+      "severity": "info",
+      "item": "BIB-32",
+      "related": [],
+      "field": "acceptance_criteria",
+      "span": null,
+      "message_key": "bc19.happy_path_only",
+      "params": {
+        "count": 1
+      }
+    },
+    {
       "rule": "BC-05",
       "severity": "info",
       "item": "BIB-33",
@@ -319,6 +475,18 @@
       "span": null,
       "message_key": "bc05.missing_benefit",
       "params": {}
+    },
+    {
+      "rule": "BC-19",
+      "severity": "info",
+      "item": "BIB-34",
+      "related": [],
+      "field": "acceptance_criteria",
+      "span": null,
+      "message_key": "bc19.happy_path_only",
+      "params": {
+        "count": 1
+      }
     },
     {
       "rule": "BC-02",
@@ -333,6 +501,18 @@
       "message_key": "bc02.unmeasurable",
       "params": {
         "word": "etc."
+      }
+    },
+    {
+      "rule": "BC-19",
+      "severity": "info",
+      "item": "BIB-35",
+      "related": [],
+      "field": "acceptance_criteria",
+      "span": null,
+      "message_key": "bc19.happy_path_only",
+      "params": {
+        "count": 2
       }
     },
     {
@@ -359,6 +539,30 @@
       "params": {
         "count": 9,
         "max_criteria": 8
+      }
+    },
+    {
+      "rule": "BC-19",
+      "severity": "info",
+      "item": "BIB-40",
+      "related": [],
+      "field": "acceptance_criteria",
+      "span": null,
+      "message_key": "bc19.happy_path_only",
+      "params": {
+        "count": 1
+      }
+    },
+    {
+      "rule": "BC-19",
+      "severity": "info",
+      "item": "BIB-41",
+      "related": [],
+      "field": "acceptance_criteria",
+      "span": null,
+      "message_key": "bc19.happy_path_only",
+      "params": {
+        "count": 2
       }
     },
     {
@@ -406,6 +610,18 @@
       }
     },
     {
+      "rule": "BC-19",
+      "severity": "info",
+      "item": "BIB-42",
+      "related": [],
+      "field": "acceptance_criteria",
+      "span": null,
+      "message_key": "bc19.happy_path_only",
+      "params": {
+        "count": 1
+      }
+    },
+    {
       "rule": "BC-05",
       "severity": "info",
       "item": "BIB-43",
@@ -414,6 +630,18 @@
       "span": null,
       "message_key": "bc05.missing_benefit",
       "params": {}
+    },
+    {
+      "rule": "BC-19",
+      "severity": "info",
+      "item": "BIB-43",
+      "related": [],
+      "field": "acceptance_criteria",
+      "span": null,
+      "message_key": "bc19.happy_path_only",
+      "params": {
+        "count": 1
+      }
     },
     {
       "rule": "BC-13",
@@ -427,6 +655,18 @@
         "days": 408,
         "max_days": 180,
         "updated": "2025-09-30"
+      }
+    },
+    {
+      "rule": "BC-19",
+      "severity": "info",
+      "item": "BIB-44",
+      "related": [],
+      "field": "acceptance_criteria",
+      "span": null,
+      "message_key": "bc19.happy_path_only",
+      "params": {
+        "count": 1
       }
     },
     {
@@ -503,6 +743,18 @@
       "params": {}
     },
     {
+      "rule": "BC-19",
+      "severity": "info",
+      "item": "BIB-61",
+      "related": [],
+      "field": "acceptance_criteria",
+      "span": null,
+      "message_key": "bc19.happy_path_only",
+      "params": {
+        "count": 2
+      }
+    },
+    {
       "rule": "BC-01",
       "severity": "error",
       "item": "BIB-71",
@@ -555,6 +807,18 @@
       }
     },
     {
+      "rule": "BC-19",
+      "severity": "info",
+      "item": "BIB-72",
+      "related": [],
+      "field": "acceptance_criteria",
+      "span": null,
+      "message_key": "bc19.happy_path_only",
+      "params": {
+        "count": 1
+      }
+    },
+    {
       "rule": "BC-16",
       "severity": "warning",
       "item": "BIB-73",
@@ -580,15 +844,45 @@
       "params": {
         "first": "acceptance_criteria[1]"
       }
+    },
+    {
+      "rule": "BC-20",
+      "severity": "warning",
+      "item": "BIB-75",
+      "related": [],
+      "field": "description",
+      "span": [
+        138,
+        144
+      ],
+      "message_key": "bc20.open_question",
+      "params": {
+        "text": "klären"
+      }
+    },
+    {
+      "rule": "BC-20",
+      "severity": "warning",
+      "item": "BIB-75",
+      "related": [],
+      "field": "acceptance_criteria[1]",
+      "span": [
+        0,
+        33
+      ],
+      "message_key": "bc20.open_question",
+      "params": {
+        "text": "Wer bekommt die Benachrichtigung?"
+      }
     }
   ],
   "summary": {
-    "items": 43,
-    "checked": 42,
-    "findings": 42,
+    "items": 44,
+    "checked": 43,
+    "findings": 66,
     "by_severity": {
-      "info": 19,
-      "warning": 19,
+      "info": 41,
+      "warning": 21,
       "error": 4
     },
     "by_rule": {
@@ -645,10 +939,16 @@
       },
       "BC-18": {
         "info": 1
+      },
+      "BC-19": {
+        "info": 22
+      },
+      "BC-20": {
+        "warning": 2
       }
     },
-    "stories": 33,
-    "ready_stories": 30,
-    "ready_ratio": 0.9091
+    "stories": 34,
+    "ready_stories": 31,
+    "ready_ratio": 0.9118
   }
 }
