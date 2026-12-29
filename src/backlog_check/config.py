@@ -34,6 +34,7 @@ DEFAULT_SEVERITY: dict[str, str] = {
     "BC-17": "warning",
     "BC-18": "info",
     "BC-19": "info",
+    "BC-20": "warning",
 }
 
 # Text heuristics of BC-10 and BC-11 may not be raised above warning (KONZEPT.md).
@@ -236,6 +237,13 @@ DEFAULT_EDGE_CASE_PATTERNS: dict[str, list[str]] = {
     ],
 }  # fmt: skip
 
+# BC-20: open questions in a description or criterion, matched case-insensitively. The first
+# pattern is a last sentence that ends the field with a question mark.
+DEFAULT_OPEN_QUESTION_PATTERNS: dict[str, list[str]] = {
+    "de": [r"[^\s.!?][^.!?\n]*\?+(?=\s*\Z)", r"\b(?:ab(?:zu)?)?klären\b", r"\btbc\b"],
+    "en": [r"[^\s.!?][^.!?\n]*\?+(?=\s*\Z)", r"\btbc\b", r"\bto be clarified\b"],
+}
+
 # Suggestions for BC-02: vague word (case-folded) -> measurable wording to replace it with.
 # Placeholders in angle brackets are left for the author to fill in.
 DEFAULT_MEASURABLE_HINTS: dict[str, dict[str, str]] = {
@@ -366,6 +374,9 @@ class Config:
     )
     edge_case_patterns: Mapping[str, tuple[str, ...]] = field(
         default_factory=lambda: _freeze_lists(DEFAULT_EDGE_CASE_PATTERNS)
+    )
+    open_question_patterns: Mapping[str, tuple[str, ...]] = field(
+        default_factory=lambda: _freeze_lists(DEFAULT_OPEN_QUESTION_PATTERNS)
     )
     measurable_hints: Mapping[str, Mapping[str, str]] = field(
         default_factory=lambda: {lang: dict(h) for lang, h in DEFAULT_MEASURABLE_HINTS.items()}
@@ -679,6 +690,9 @@ _PARSERS = {
         "placeholder_patterns", DEFAULT_PLACEHOLDER_PATTERNS, True
     ),
     "edge_case_patterns": _per_language("edge_case_patterns", DEFAULT_EDGE_CASE_PATTERNS, True),
+    "open_question_patterns": _per_language(
+        "open_question_patterns", DEFAULT_OPEN_QUESTION_PATTERNS, True
+    ),
     "measurable_hints": _word_table("measurable_hints", DEFAULT_MEASURABLE_HINTS),
     "reference_date": _parse_reference_date,
     "stale_days": _number("stale_days", 0, integer=True),

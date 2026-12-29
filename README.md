@@ -6,7 +6,7 @@ Prüft einen Backlog gegen feste Regeln, bevor Stories in die Umsetzung gehen: f
 
 | Datei | Inhalt |
 | --- | --- |
-| [docs/KONZEPT.md](docs/KONZEPT.md) | Ein- und Ausgabeformat, die Regeln BC-01 bis BC-18, Konfiguration, Akzeptanzkriterien |
+| [docs/KONZEPT.md](docs/KONZEPT.md) | Ein- und Ausgabeformat, die Regeln BC-01 bis BC-20, Konfiguration, Akzeptanzkriterien |
 | [docs/OFFENE-FRAGEN.md](docs/OFFENE-FRAGEN.md) | Lücken im Konzept und die bis zur Entscheidung getroffenen Annahmen |
 | [CLAUDE.md](CLAUDE.md) | Projektregeln für Claude Code |
 
@@ -190,6 +190,7 @@ print(template("story", "de"))
 | BC-17 | Unbekannte Kennung | `depends_on` oder `parent` nennt eine Kennung, die es im Backlog nicht gibt | warning |
 | BC-18 | Doppeltes Kriterium | Kriterium wiederholt ein früheres desselben Eintrags (ohne Groß-/Kleinschreibung, Leerraum und Satzzeichen am Ende) | info |
 | BC-19 | Nur der gute Fall | Story mit Kriterien, von denen keines einen Fehler, eine leere Eingabe oder eine Grenze nennt (`edge_case_patterns`) | info |
+| BC-20 | Offene Frage | Beschreibung oder Kriterium endet mit „?“ oder enthält „klären“ bzw. „tbc“; was BC-16 schon meldet („???“), zählt nicht (`open_question_patterns`) | warning |
 
 Erledigte Einträge (`done`, `closed`, `erledigt`, `abgeschlossen`) werden nicht geprüft, zählen aber als Ziel von Abhängigkeiten.
 
@@ -219,7 +220,7 @@ Eine JSON-Datei (`--config`); jeder Wert ist optional:
 
 Ein Eintrag in `ignore` als Liste unterdrückt alle Befunde der Regel am Eintrag; als Objekt mit `field` oder `related` genau einen.
 
-`language` ist `de`, `en` oder `auto` (beide). Zusätzlich einstellbar: `placeholder_patterns` (BC-16), `edge_case_patterns` (BC-19), `custom_rules` (siehe unten), `measurable_hints` (Ersatz je vagem Wort für die Vorschläge zu BC-02), `benefit_patterns`, `conjunctions`, `activity_patterns`, `units`, `term_stopwords`, `similarity_stopwords`, `repro_patterns` (je Sprache), `unit_conversions` und `list_separator`. BC-10 und BC-11 lassen sich höchstens auf `warning` setzen.
+`language` ist `de`, `en` oder `auto` (beide). Zusätzlich einstellbar: `placeholder_patterns` (BC-16), `edge_case_patterns` (BC-19), `open_question_patterns` (BC-20), `custom_rules` (siehe unten), `measurable_hints` (Ersatz je vagem Wort für die Vorschläge zu BC-02), `benefit_patterns`, `conjunctions`, `activity_patterns`, `units`, `term_stopwords`, `similarity_stopwords`, `repro_patterns` (je Sprache), `unit_conversions` und `list_separator`. BC-10 und BC-11 lassen sich höchstens auf `warning` setzen.
 
 ### Eigene Regeln
 
@@ -323,6 +324,7 @@ Input fields: `id`, `kind` (`epic`, `story`, `bug`) and `title` are required; `d
 | BC-17 | Unknown id | `depends_on` or `parent` names an id that does not exist in the backlog | warning |
 | BC-18 | Duplicate criterion | Criterion repeats an earlier one of the same item (ignoring case, white space and closing punctuation) | info |
 | BC-19 | Happy path only | Story with criteria, none of which names an error, an empty input or a limit (`edge_case_patterns`) | info |
+| BC-20 | Open question | Description or criterion ends with "?" or contains "tbc" or "to be clarified"; what BC-16 reports already ("???") does not count (`open_question_patterns`) | warning |
 
 Done items are not checked but still count as targets of dependencies. Configuration is described above; the keys are the same in both languages. An `ignore` entry given as an object with `field` or `related` suppresses exactly one finding.
 

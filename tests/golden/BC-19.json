@@ -195,6 +195,42 @@
         }
       ],
       "expected": []
+    },
+    {
+      "name": "en-config-trigger",
+      "language": "en",
+      "config": {
+        "edge_case_patterns": {
+          "en": [
+            "\\boops\\b"
+          ]
+        }
+      },
+      "items": [
+        {
+          "id": "EN-1",
+          "kind": "story",
+          "title": "Check ISBN",
+          "description": "As a librarian I want to check an ISBN so that the catalogue is right.",
+          "acceptance_criteria": [
+            "An invalid ISBN is rejected."
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "rule": "BC-19",
+          "severity": "info",
+          "item": "EN-1",
+          "related": [],
+          "field": "acceptance_criteria",
+          "span": null,
+          "message_key": "bc19.happy_path_only",
+          "params": {
+            "count": 1
+          }
+        }
+      ]
     }
   ]
 }

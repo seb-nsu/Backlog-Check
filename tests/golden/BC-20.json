@@ -253,6 +253,42 @@
         }
       ],
       "expected": []
+    },
+    {
+      "name": "de-config-trigger",
+      "language": "de",
+      "config": {
+        "open_question_patterns": {
+          "de": [
+            "\\boffen\\b"
+          ]
+        }
+      },
+      "items": [
+        {
+          "id": "DE-1",
+          "kind": "epic",
+          "title": "Gebühren",
+          "description": "Die Gebühr ist offen. Wie hoch?"
+        }
+      ],
+      "expected": [
+        {
+          "rule": "BC-20",
+          "severity": "warning",
+          "item": "DE-1",
+          "related": [],
+          "field": "description",
+          "span": [
+            15,
+            20
+          ],
+          "message_key": "bc20.open_question",
+          "params": {
+            "text": "offen"
+          }
+        }
+      ]
     }
   ]
 }

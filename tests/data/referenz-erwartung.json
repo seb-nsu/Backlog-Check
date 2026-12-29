@@ -844,15 +844,45 @@
       "params": {
         "first": "acceptance_criteria[1]"
       }
+    },
+    {
+      "rule": "BC-20",
+      "severity": "warning",
+      "item": "BIB-75",
+      "related": [],
+      "field": "description",
+      "span": [
+        138,
+        144
+      ],
+      "message_key": "bc20.open_question",
+      "params": {
+        "text": "klären"
+      }
+    },
+    {
+      "rule": "BC-20",
+      "severity": "warning",
+      "item": "BIB-75",
+      "related": [],
+      "field": "acceptance_criteria[1]",
+      "span": [
+        0,
+        33
+      ],
+      "message_key": "bc20.open_question",
+      "params": {
+        "text": "Wer bekommt die Benachrichtigung?"
+      }
     }
   ],
   "summary": {
-    "items": 43,
-    "checked": 42,
-    "findings": 64,
+    "items": 44,
+    "checked": 43,
+    "findings": 66,
     "by_severity": {
       "info": 41,
-      "warning": 19,
+      "warning": 21,
       "error": 4
     },
     "by_rule": {
@@ -912,10 +942,13 @@
       },
       "BC-19": {
         "info": 22
+      },
+      "BC-20": {
+        "warning": 2
       }
     },
-    "stories": 33,
-    "ready_stories": 30,
-    "ready_ratio": 0.9091
+    "stories": 34,
+    "ready_stories": 31,
+    "ready_ratio": 0.9118
   }
 }

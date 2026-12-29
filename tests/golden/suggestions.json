@@ -1328,6 +1328,57 @@
           "params": {}
         }
       ]
+    },
+    {
+      "name": "BC-20-de-1",
+      "rule": "BC-20",
+      "language": "de",
+      "items": [
+        {
+          "id": "DE-1",
+          "kind": "story",
+          "title": "Vormerkung verlängern",
+          "description": "Als Leser möchte ich eine Vormerkung verlängern, damit ich Zeit habe. Wie oft geht das?"
+        }
+      ],
+      "expected": [
+        {
+          "rule": "BC-20",
+          "item": "DE-1",
+          "field": "description",
+          "message_key": "bc20.fix_resolve_question",
+          "params": {
+            "text": "Wie oft geht das?"
+          }
+        }
+      ]
+    },
+    {
+      "name": "BC-20-en-1",
+      "rule": "BC-20",
+      "language": "en",
+      "items": [
+        {
+          "id": "EN-1",
+          "kind": "story",
+          "title": "Renew reservation",
+          "description": "As a reader I want to renew a reservation so that I have time.",
+          "acceptance_criteria": [
+            "The fee is tbc."
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "rule": "BC-20",
+          "item": "EN-1",
+          "field": "acceptance_criteria[0]",
+          "message_key": "bc20.fix_resolve_question",
+          "params": {
+            "text": "tbc"
+          }
+        }
+      ]
     }
   ]
 }
