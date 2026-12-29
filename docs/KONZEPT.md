@@ -84,8 +84,10 @@ Dazu eine Zusammenfassung: Zahl der Einträge, Zahl der Befunde je Regel und Sch
 | BC-16 | Platzhalter nicht ausgefüllt | Titel, Beschreibung oder Kriterium enthält noch einen Platzhalter wie „<Rolle>“, „TODO“, „TBD“, „FIXME“, „XXX“ oder „???“ (Muster `placeholder_patterns`) | warning |
 | BC-17 | Unbekannte Kennung | `depends_on` oder `parent` nennt eine Kennung, die es im Backlog nicht gibt | warning |
 | BC-18 | Doppeltes Kriterium | Ein Kriterium wiederholt ein früheres desselben Eintrags (ohne Unterschied in Groß-/Kleinschreibung, Leerraum und Satzzeichen am Ende) | info |
+| BC-19 | Nur der gute Fall | Story mit Kriterien, von denen keines einen Fehler, eine leere Eingabe oder eine Grenze nennt (Muster `edge_case_patterns`) | info |
+| BC-20 | Offene Frage | Beschreibung oder Kriterium endet mit Fragezeichen oder enthält „klären“ bzw. „tbc“ (Muster `open_question_patterns`) | warning |
 
-BC-13 bis BC-15 kamen nach Freigabe der ersten Version auf Wunsch dazu (12.11.2026), BC-16 bis BC-18 am 26.11.2026. Ebenso diese Schärfungen:
+BC-13 bis BC-15 kamen nach Freigabe der ersten Version auf Wunsch dazu (12.11.2026), BC-16 bis BC-18 am 26.11.2026, BC-19 und BC-20 am 29.12.2026. Ebenso diese Schärfungen:
 
 - BC-04 zählt eine Konjunktion nur, wenn direkt danach ein Verb steht (`activity_patterns`; Deutsch: kleingeschriebener Infinitiv, Englisch: Liste üblicher Verben).
 - BC-07 übergeht Nennungen von Einträgen, die vom geprüften Eintrag abhängen (Gegenrichtung).
@@ -99,6 +101,8 @@ Zu den Regeln im Einzelnen:
 - BC-07 erkennt Kennungen nur als ganzes Wort und nur solche, die in der Eingabe vorkommen.
 - BC-08 meldet je Paar einen Befund am abhängigen Eintrag.
 - Erledigte Einträge werden nicht geprüft, zählen aber als Ziel von Abhängigkeiten.
+- BC-19 prüft nur Stories mit mindestens einem Kriterium; ohne Kriterium meldet schon BC-01. Bugs sind selbst der Fehlerfall und bleiben ausgenommen.
+- BC-20 und BC-16 grenzen sich so ab: BC-16 meldet eine Lücke, die beim Schreiben offen blieb („TBD“, „???“, „<Rolle>“), BC-20 eine inhaltliche Frage, die vor der Umsetzung beantwortet werden muss. Eine Stelle, die ein Muster von BC-16 trifft (z. B. „???“ am Ende), meldet BC-20 nicht noch einmal. „TBD“ gehört zu BC-16, „tbc“ zu BC-20.
 
 ## Konfiguration
 
@@ -122,6 +126,8 @@ Ein Objekt mit Standardwerten; jeder Wert ist überschreibbar.
 | `measurable_hints` | Je Sprache: vages Wort → messbare Formulierung für die Vorschläge zu BC-02, erweiterbar |
 | `activity_patterns`, `similarity_stopwords`, `unit_conversions`, `repro_patterns` | Wortlisten und Muster je Sprache bzw. Umrechnungstabelle, erweiterbar |
 | `placeholder_patterns` | Muster je Sprache für BC-16, erweiterbar |
+| `edge_case_patterns` | Muster je Sprache für BC-19 (Fehler, leere Eingabe, Grenze), erweiterbar |
+| `open_question_patterns` | Muster je Sprache für BC-20 (Fragezeichen am Ende, „klären“, „tbc“), erweiterbar |
 | `custom_rules` | leer; eigene Regeln, siehe „Eigene Regeln“ |
 
 Die Kommandozeile liest die Konfiguration aus einer JSON-Datei (`--config`).
@@ -131,7 +137,7 @@ Die Kommandozeile liest die Konfiguration aus einer JSON-Datei (`--config`).
 Ergänzung vom 18.11.2026. `backlog-check` hilft auch beim Beheben und Neuanlegen, weiterhin ohne KI und deterministisch:
 
 - `suggest(items, findings, config) -> suggestions`: je Befund ein Vorschlag, in derselben Reihenfolge, mit `rule`, `item`, `field`, `message_key` (z. B. `bc02.fix_replace_word`) und `params`. Wie bei Befunden kein fertiger Satz; die Texte stehen in den Katalogen.
-- Die Vorschläge nutzen den Eintrag: BC-02 nennt eine messbare Formulierung aus `measurable_hints`, BC-03 die Zahl der Teile, BC-04 die beiden Titel nach der Teilung, BC-12 das Epic mit den meisten gemeinsamen Wörtern.
+- Die Vorschläge nutzen den Eintrag: BC-02 nennt eine messbare Formulierung aus `measurable_hints`, BC-03 die Zahl der Teile, BC-04 die beiden Titel nach der Teilung, BC-12 das Epic mit den meisten gemeinsamen Wörtern. BC-19 nennt die fehlenden Arten von Sonderfällen, BC-20 die offene Stelle.
 - `template(kind, language)`: ein neuer Eintrag mit Platzhaltern (Nutzensatz, Kriterien nach „Gegeben … wenn … dann …“, Schritte zum Nachstellen, Ziel des Epics), der die Regeln besteht.
 - Kommandozeile: `--suggest` ergänzt jedes Format um die Vorschläge (JSON: Liste `suggestions` neben `findings`; CSV: Spalten `suggestion_key`, `suggestion_params`, `suggestion`; SARIF: `properties.suggestion`). `--template story|bug|epic` gibt die Vorlage als JSON aus. Ohne diese Optionen bleibt die Ausgabe byteweise wie bisher.
 
