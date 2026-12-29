@@ -216,6 +216,10 @@ def _suggest_bc18(ctx: Context, item: Item, finding: Finding) -> Result:
     return "bc18.fix_remove_criterion", {"first": finding.params["first"]}
 
 
+def _suggest_bc19(ctx: Context, item: Item, finding: Finding) -> Result:
+    return "bc19.fix_add_edge_case", {}
+
+
 SUGGESTERS = {
     "bc01.missing": _suggest_bc01,
     "bc02.unmeasurable": _suggest_bc02,
@@ -240,6 +244,7 @@ SUGGESTERS = {
     "bc17.unknown_dependency": _suggest_bc17_dependency,
     "bc17.unknown_parent": _suggest_bc17_parent,
     "bc18.duplicate_criterion": _suggest_bc18,
+    "bc19.happy_path_only": _suggest_bc19,
 }
 
 # Catalog keys of the templates; acceptance criteria are numbered from 1.

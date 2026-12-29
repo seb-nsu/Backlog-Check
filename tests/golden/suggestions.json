@@ -1278,6 +1278,56 @@
           }
         }
       ]
+    },
+    {
+      "name": "BC-19-de-1",
+      "rule": "BC-19",
+      "language": "de",
+      "items": [
+        {
+          "id": "DE-1",
+          "kind": "story",
+          "title": "Medium vormerken",
+          "description": "Als Leser möchte ich ein Medium vormerken, damit ich es bekomme.",
+          "acceptance_criteria": [
+            "Das Medium steht danach im Konto."
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "rule": "BC-19",
+          "item": "DE-1",
+          "field": "acceptance_criteria",
+          "message_key": "bc19.fix_add_edge_case",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "name": "BC-19-en-1",
+      "rule": "BC-19",
+      "language": "en",
+      "items": [
+        {
+          "id": "EN-1",
+          "kind": "story",
+          "title": "Reserve item",
+          "description": "As a reader I want to reserve an item so that I get it next.",
+          "acceptance_criteria": [
+            "The item then appears in the account."
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "rule": "BC-19",
+          "item": "EN-1",
+          "field": "acceptance_criteria",
+          "message_key": "bc19.fix_add_edge_case",
+          "params": {}
+        }
+      ]
     }
   ]
 }

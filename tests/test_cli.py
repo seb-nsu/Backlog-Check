@@ -14,7 +14,10 @@ CLEAN = [
         "kind": "story",
         "title": "Rechnung herunterladen",
         "description": "Als Kundin möchte ich die Rechnung laden, damit ich sie ablegen kann.",
-        "acceptance_criteria": ["Die Rechnung ist als PDF abrufbar."],
+        "acceptance_criteria": [
+            "Die Rechnung ist als PDF abrufbar.",
+            "Rechnungen > 5 MB werden abgelehnt.",
+        ],
         "estimate": 3,
     }
 ]

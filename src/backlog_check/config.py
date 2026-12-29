@@ -33,6 +33,7 @@ DEFAULT_SEVERITY: dict[str, str] = {
     "BC-16": "warning",
     "BC-17": "warning",
     "BC-18": "info",
+    "BC-19": "info",
 }
 
 # Text heuristics of BC-10 and BC-11 may not be raised above warning (KONZEPT.md).
@@ -216,6 +217,25 @@ DEFAULT_PLACEHOLDER_PATTERNS: dict[str, list[str]] = {
            r"\bXXX\b", r"\?{3,}"],
 }  # fmt: skip
 
+# BC-19: a criterion that matches one of these (case-insensitively) names an error, an empty
+# input or a limit. A plain negation ("nicht", "not") does not count.
+DEFAULT_EDGE_CASE_PATTERNS: dict[str, list[str]] = {
+    "de": [
+        r"fehler(?!frei)", r"\bungültig", r"\bfalsch", r"\bleer", r"\bfehl(?:t|en|end)",
+        r"\bscheiter", r"\babgelehnt", r"\babbruch|\babbrechen|\bbricht\b[^.!?\n]*\bab\b",
+        r"grenz", r"\bhöchstens\b", r"\bmindestens\b", r"\bmaximal", r"\bminimal",
+        r"\b(?:mehr|weniger|kleiner|größer) als\b", r"\bbis zu\b", r"überschreit|unterschreit",
+        r"\btimeout", r"\bnicht erreichbar\b", r"[<>≤≥]\s*\d",
+    ],
+    "en": [
+        r"\berror", r"\bfail", r"\binvalid\b", r"\bwrong\b", r"\bempty\b", r"\bmissing\b",
+        r"\breject", r"\bden(?:y|ied)\b", r"\blimit", r"\bat (?:most|least)\b", r"\bup to\b",
+        r"\bmaximum\b", r"\bminimum\b", r"\b(?:more|less|fewer|smaller|larger|greater) than\b",
+        r"\bexceed", r"\btime(?:s)?[ -]?out\b", r"\bunavailable\b|\bunreachable\b",
+        r"[<>≤≥]\s*\d",
+    ],
+}  # fmt: skip
+
 # Suggestions for BC-02: vague word (case-folded) -> measurable wording to replace it with.
 # Placeholders in angle brackets are left for the author to fill in.
 DEFAULT_MEASURABLE_HINTS: dict[str, dict[str, str]] = {
@@ -343,6 +363,9 @@ class Config:
     )
     placeholder_patterns: Mapping[str, tuple[str, ...]] = field(
         default_factory=lambda: _freeze_lists(DEFAULT_PLACEHOLDER_PATTERNS)
+    )
+    edge_case_patterns: Mapping[str, tuple[str, ...]] = field(
+        default_factory=lambda: _freeze_lists(DEFAULT_EDGE_CASE_PATTERNS)
     )
     measurable_hints: Mapping[str, Mapping[str, str]] = field(
         default_factory=lambda: {lang: dict(h) for lang, h in DEFAULT_MEASURABLE_HINTS.items()}
@@ -655,6 +678,7 @@ _PARSERS = {
     "placeholder_patterns": _per_language(
         "placeholder_patterns", DEFAULT_PLACEHOLDER_PATTERNS, True
     ),
+    "edge_case_patterns": _per_language("edge_case_patterns", DEFAULT_EDGE_CASE_PATTERNS, True),
     "measurable_hints": _word_table("measurable_hints", DEFAULT_MEASURABLE_HINTS),
     "reference_date": _parse_reference_date,
     "stale_days": _number("stale_days", 0, integer=True),

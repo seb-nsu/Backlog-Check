@@ -1,4 +1,4 @@
-"""Registry of rules BC-01 to BC-18. Each rule takes a Context and yields findings."""
+"""Registry of rules BC-01 to BC-20. Each rule takes a Context and yields findings."""
 
 from __future__ import annotations
 
@@ -24,6 +24,7 @@ from .bc15_epic_goal import check_bc15
 from .bc16_placeholder import check_bc16
 from .bc17_unknown_reference import check_bc17
 from .bc18_duplicate_criterion import check_bc18
+from .bc19_happy_path_only import check_bc19
 
 Rule = Callable[[Context], Iterable[Finding]]
 
@@ -46,4 +47,5 @@ RULES: dict[str, Rule] = {
     "BC-16": check_bc16,
     "BC-17": check_bc17,
     "BC-18": check_bc18,
+    "BC-19": check_bc19,
 }
