@@ -1,0 +1,19 @@
+# Updates for the pinned GitHub Actions (workflows and action.yml) and the Python packages
+# in pyproject.toml. Monthly and grouped, so that each ecosystem gets at most one pull request.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      python:
+        patterns: ["*"]
