@@ -89,7 +89,10 @@ jobs:
           import sys
 
           findings = json.load(open(sys.argv[1], encoding="utf-8"))
+          # Annotations are capped per step, so every finding is also a plain log line.
           for f in findings:
+              where = f"{f['File']}:{f['StartLine']} commit {f['Commit']} ({f['RuleID']})"
+              print(f"Possible secret: {where}")
               print(f"::error file={f['File']},line={f['StartLine']}::"
                     f"Possible secret ({f['RuleID']}) in commit {f['Commit']}")
           print(f"{len(findings)} possible secrets found.")
