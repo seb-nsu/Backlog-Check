@@ -1,0 +1,12 @@
+# Gitleaks configuration: the default rules plus one narrow exception.
+#
+# The rule generic-api-key takes the catalog keys of findings ("message_key": "bc08.rank_order",
+# key = "bc18.duplicate_criterion") for API keys. A value made only of a known prefix, a dot
+# and lower-case words is such a catalog key and is never a secret.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Catalog keys of findings, suggestions and changes"
+regexTarget = "secret"
+regexes = ['''^(?:bc\d{2}|fix|input|config|cli|report|custom|template|rule|severity)\.[a-z_]+$''']
