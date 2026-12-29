@@ -82,7 +82,7 @@ class Report:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="backlog-check", description="Check a backlog against the rules BC-01 to BC-15."
+        prog="backlog-check", description="Check a backlog against the rules BC-01 to BC-20."
     )
     parser.add_argument("file", nargs="?", help="backlog as .csv or .json")
     parser.add_argument("--format", choices=FORMATS, default="text", help="output format")
