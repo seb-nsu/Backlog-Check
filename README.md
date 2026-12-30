@@ -12,10 +12,10 @@ Prüft einen Backlog gegen feste Regeln, bevor Stories in die Umsetzung gehen: f
 
 ## Installation
 
-Python 3.11 oder neuer. Das Paket wird nicht auf PyPI veröffentlicht, sondern mit fester Version aus dem Repository installiert:
+Python 3.11 oder neuer. Das Paket wird nicht auf PyPI veröffentlicht, sondern aus einem festen Commit des Repositorys installiert (Stand `main` vom 29.12.2026; die Version 0.2.0 ist noch nicht als Tag veröffentlicht, `v0.1.0` enthält nur einen Teil der Regeln):
 
 ```
-pip install "git+https://github.com/seb-nsu/Backlog-Check@v0.2.0"
+pip install "git+https://github.com/seb-nsu/Backlog-Check@e0a9776a7abd373fded02049c8376d0540d6d5ff"
 ```
 
 Für die Entwicklung:
@@ -118,7 +118,7 @@ Als Schritt in einem GitHub-Workflow, z. B. mit SARIF-Upload in Code Scanning:
 
 ```yaml
 - uses: actions/checkout@v4
-- uses: seb-nsu/Backlog-Check@v0.2.0
+- uses: seb-nsu/Backlog-Check@e0a9776a7abd373fded02049c8376d0540d6d5ff # main, 2026-12-29
   with:
     file: backlog.csv
     config: backlog-check.json   # optional
@@ -137,7 +137,7 @@ Weitere Eingaben: `preset`, `lang`, `python-version`. Als pre-commit-Hook (die D
 ```yaml
 repos:
   - repo: https://github.com/seb-nsu/Backlog-Check
-    rev: v0.2.0
+    rev: e0a9776a7abd373fded02049c8376d0540d6d5ff # main, 2026-12-29
     hooks:
       - id: backlog-check
         args: [backlog.csv, --fail-on, warning]
@@ -264,10 +264,10 @@ Checks a backlog against fixed rules before stories go into delivery: missing or
 
 ### Installation
 
-Python 3.11 or newer. Install a fixed version from the repository:
+Python 3.11 or newer. Install a fixed commit from the repository (`main` as of 2026-12-29; version 0.2.0 has no published tag yet, and `v0.1.0` contains only some of the rules):
 
 ```
-pip install "git+https://github.com/seb-nsu/Backlog-Check@v0.2.0"
+pip install "git+https://github.com/seb-nsu/Backlog-Check@e0a9776a7abd373fded02049c8376d0540d6d5ff"
 ```
 
 ### Example
@@ -338,7 +338,7 @@ Done items are not checked but still count as targets of dependencies. Configura
 
 ### GitHub Action and pre-commit
 
-See the German section above: `uses: seb-nsu/Backlog-Check@v0.2.0` in a workflow, or the hook `backlog-check` in `.pre-commit-config.yaml`.
+See the German section above: `uses: seb-nsu/Backlog-Check@e0a9776a7abd373fded02049c8376d0540d6d5ff` in a workflow, or the hook `backlog-check` in `.pre-commit-config.yaml`.
 
 ## Lizenz / License
 
